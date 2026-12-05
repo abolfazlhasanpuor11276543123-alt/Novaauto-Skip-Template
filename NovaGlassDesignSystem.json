@@ -1,0 +1,53 @@
+{
+  "version": "5.0",
+  "engine": "Novaauto Adaptive UI Engine",
+  "mode": "auto",
+  "effectIntensity": "rich",
+  "sharedStructure": {
+    "principle": "iOS and Android retain the same navigation destinations, screen hierarchy, feature set, data contracts and backend behavior. Only platform material tokens and native rendering adapt.",
+    "primaryNavigation": [
+      "home",
+      "instagram",
+      "inbox",
+      "publish",
+      "more"
+    ],
+    "secondaryNavigation": [
+      "comments",
+      "automation",
+      "health",
+      "settings"
+    ]
+  },
+  "androidAutoDetection": {
+    "signals": [
+      "Build.MANUFACTURER",
+      "Build.BRAND",
+      "ro.mi.os.version.name",
+      "ro.miui.ui.version.name",
+      "ro.build.version.incremental"
+    ],
+    "profiles": {
+      "xiaomi": "HyperOS-style adaptive glass token profile",
+      "samsung": "One UI-aligned color and material tokens",
+      "google": "Pixel/Material You-aligned color tokens",
+      "oppo_realme_oneplus": "ColorOS-family color and material tokens",
+      "other": "Generic Android adaptive material"
+    },
+    "fallback": "Generic Android if OEM cannot be identified"
+  },
+  "iosAutoDetection": {
+    "profile": "Apple native glass",
+    "rendering": "SwiftUI glassEffect on supported iOS versions; ultraThinMaterial fallback"
+  },
+  "richMaterial": {
+    "android": "Layered Compose glass surface with moving specular highlight, profile tint, double contour and system light/dark initialization.",
+    "ios": "Native SwiftUI glass material with layered highlight and profile accent.",
+    "note": "Android OEM profile adaptation uses public device identity signals and app-rendered materials; it does not access proprietary HyperOS/One UI system glass engines."
+  },
+  "accessibilityAndPerformance": {
+    "systemDarkMode": "Used as initial appearance on Android; user toggle remains available.",
+    "reducedMotion": "Future enhancement; motion intensity token is centralized.",
+    "performance": "Material tokens centralized for later device-tier scaling."
+  }
+}
