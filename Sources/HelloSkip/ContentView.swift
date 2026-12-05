@@ -232,11 +232,7 @@ struct ContentView: View {
                     .background {
                         if selectedTab == tab {
                             Capsule()
-                                .fill(.ultraThinMaterial)
-                                .overlay {
-                                    Capsule()
-                                        .stroke(Color.primary.opacity(0.12), lineWidth: 1)
-                                }
+                                .fill(Color.primary.opacity(0.07))
                         }
                     }
                 }
@@ -250,20 +246,12 @@ struct ContentView: View {
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(.primary)
                     .frame(width: 45, height: 45)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .overlay {
-                        Capsule()
-                            .stroke(Color.primary.opacity(0.12), lineWidth: 1)
-                    }
+                    .background(Color.primary.opacity(0.07), in: Capsule())
             }
             .buttonStyle(.plain)
         }
         .padding(8)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay {
-            Capsule()
-                .stroke(Color.primary.opacity(0.12), lineWidth: 1)
-        }
+        .background(Color.primary.opacity(0.07), in: Capsule())
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
         .overlay(alignment: .bottomTrailing) {
@@ -291,11 +279,7 @@ struct ContentView: View {
                 }
                 .padding(8)
                 .frame(width: 190)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 23))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 23)
-                        .stroke(Color.primary.opacity(0.12), lineWidth: 1)
-                }
+                .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 23))
                 .padding(.trailing, 12)
                 .padding(.bottom, 65)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -311,12 +295,8 @@ struct GlassCard<Content: View>: View {
         content
             .padding(18)
             .background(
-                .ultraThinMaterial,
+                Color.primary.opacity(0.07),
                 in: RoundedRectangle(cornerRadius: 25)
             )
-            .overlay {
-                RoundedRectangle(cornerRadius: 25)
-                    .stroke(Color.primary.opacity(0.10), lineWidth: 1)
-            }
     }
 }
