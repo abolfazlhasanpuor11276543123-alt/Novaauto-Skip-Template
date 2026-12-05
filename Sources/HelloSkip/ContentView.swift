@@ -285,7 +285,6 @@ struct ContentView: View {
                             }
                             .foregroundColor(.primary)
                             .padding(12)
-                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                     }
